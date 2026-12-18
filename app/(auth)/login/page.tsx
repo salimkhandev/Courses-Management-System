@@ -106,6 +106,38 @@ export default function LoginPage() {
           Register
         </Link>
       </p>
+
+      <div
+        className="mt-5 rounded-lg p-4 text-xs"
+        style={{ background: 'var(--surface-2)', border: '1px solid var(--border, #e2e8f0)' }}
+      >
+        <p className="font-semibold mb-2" style={{ color: 'var(--text-primary)' }}>
+          Demo credentials — click to fill
+        </p>
+        <div className="flex flex-col gap-2">
+          <button
+            type="button"
+            onClick={() => { setEmail('admin@gmail.com'); setPassword('Admin@1234'); setError(''); }}
+            className="text-left px-3 py-2 rounded-md transition-colors hover:opacity-80"
+            style={{ background: 'var(--surface-1, #fff)', border: '1px solid var(--border, #e2e8f0)', color: 'var(--text-secondary)' }}
+          >
+            <span className="font-medium" style={{ color: 'var(--brand-500, #f59e0b)' }}>Admin</span>
+            {' '}admin@gmail.com / Admin@1234
+          </button>
+          <button
+            type="button"
+            onClick={() => { setEmail('ahmed@example.com'); setPassword('Student@123'); setError(''); }}
+            className="text-left px-3 py-2 rounded-md transition-colors hover:opacity-80"
+            style={{ background: 'var(--surface-1, #fff)', border: '1px solid var(--border, #e2e8f0)', color: 'var(--text-secondary)' }}
+          >
+            <span className="font-medium" style={{ color: 'var(--brand-500, #f59e0b)' }}>Student</span>
+            {' '}ahmed@example.com / Student@123
+          </button>
+        </div>
+        <p className="mt-2" style={{ color: 'var(--text-muted)' }}>
+          More students: fatima@, bilal@, usman@example.com — password Student@123
+        </p>
+      </div>
     </div>
   );
 }

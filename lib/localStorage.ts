@@ -121,6 +121,10 @@ export async function deleteFile(relativePath: string): Promise<void> {
  * Get the full local URL for a file (for serving via Next.js API routes)
  */
 export function getLocalFileUrl(relativePath: string): string {
+  // Public assets (e.g. /media/...) and external URLs are served as-is
+  if (relativePath.startsWith('http') || relativePath.startsWith('/')) {
+    return relativePath;
+  }
   // This will be served via our API routes, not direct file access
   return `/api/files/${relativePath}`;
 }

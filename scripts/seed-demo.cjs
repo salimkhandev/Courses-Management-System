@@ -11,6 +11,7 @@ const daysAgo = (n) => new Date(Date.now() - n * 24 * 60 * 60 * 1000);
 const courses = [
   {
     title: 'Full-Stack Web Development Bootcamp',
+    thumb: '/media/thumbs/fullstack.jpg',
     description:
       'Go from zero to hired full-stack developer. Learn HTML, CSS, JavaScript, React, Node.js, databases and deployment — with real projects at every step.',
     price: 15000,
@@ -27,6 +28,7 @@ const courses = [
   },
   {
     title: 'Graphic Design Mastery with Canva & Photoshop',
+    thumb: '/media/thumbs/design.jpg',
     description:
       'Learn professional graphic design for social media, branding and print. Covers composition, color theory, typography and client-ready projects.',
     price: 8000,
@@ -41,6 +43,7 @@ const courses = [
   },
   {
     title: 'Freelancing & Digital Marketing for Students',
+    thumb: '/media/thumbs/freelance.jpg',
     description:
       'Turn your skills into income. Client acquisition, pricing, proposals, Fiverr/Upwork profiles, social media marketing and personal branding.',
     price: 6000,
@@ -54,6 +57,7 @@ const courses = [
   },
   {
     title: 'English Speaking & Interview Skills',
+    thumb: '/media/thumbs/english.jpg',
     description:
       'Spoken English for professionals — fluency drills, interview preparation, resume building and confidence coaching for job placements.',
     price: 5000,
@@ -67,11 +71,11 @@ const courses = [
 ];
 
 const students = [
-  { name: 'Ahmed Raza', email: 'ahmed@example.com', whatsapp: '03001234567', password: 'Student@123', status: 'paid', enrolled: [0, 3], progress: [[0, 0], [0, 1], [0, 2]], paymentStatus: 'approved' },
-  { name: 'Fatima Khan', email: 'fatima@example.com', whatsapp: '03111223344', password: 'Student@123', status: 'paid', enrolled: [1], progress: [[1, 0], [1, 1]], paymentStatus: 'approved' },
-  { name: 'Bilal Hussain', email: 'bilal@example.com', whatsapp: '03223334455', password: 'Student@123', status: 'paid', enrolled: [0, 2], progress: [[2, 0]], paymentStatus: 'approved' },
-  { name: 'Ayesha Malik', email: 'ayesha@example.com', whatsapp: '03334445566', password: 'Student@123', status: 'pending', enrolled: [3], progress: [], paymentStatus: 'pending' },
-  { name: 'Usman Tariq', email: 'usman@example.com', whatsapp: '03445556677', password: 'Student@123', status: 'paid', enrolled: [2], progress: [[2, 0], [2, 1], [2, 2], [2, 3], [2, 4]], paymentStatus: 'approved' },
+  { name: 'Ahmed Raza', email: 'ahmed@example.com', avatar: '/media/avatars/ahmed.jpg', whatsapp: '03001234567', password: 'Student@123', status: 'paid', enrolled: [0, 3], progress: [[0, 0], [0, 1], [0, 2]], paymentStatus: 'approved' },
+  { name: 'Fatima Khan', email: 'fatima@example.com', avatar: '/media/avatars/fatima.jpg', whatsapp: '03111223344', password: 'Student@123', status: 'paid', enrolled: [1], progress: [[1, 0], [1, 1]], paymentStatus: 'approved' },
+  { name: 'Bilal Hussain', email: 'bilal@example.com', avatar: '/media/avatars/bilal.jpg', whatsapp: '03223334455', password: 'Student@123', status: 'paid', enrolled: [0, 2], progress: [[2, 0]], paymentStatus: 'approved' },
+  { name: 'Ayesha Malik', email: 'ayesha@example.com', avatar: '/media/avatars/ayesha.jpg', whatsapp: '03334445566', password: 'Student@123', status: 'pending', enrolled: [3], progress: [], paymentStatus: 'pending' },
+  { name: 'Usman Tariq', email: 'usman@example.com', avatar: '/media/avatars/usman.jpg', whatsapp: '03445556677', password: 'Student@123', status: 'paid', enrolled: [2], progress: [[2, 0], [2, 1], [2, 2], [2, 3], [2, 4]], paymentStatus: 'approved' },
 ];
 
 const notifications = [
@@ -243,7 +247,7 @@ async function seed() {
       _id: oid(),
       title: c.title,
       description: c.description,
-      // no localThumbnailPath — shows clean placeholder until real files exist
+      localThumbnailPath: c.thumb,
       price: c.price,
       videos: c.videos.map((v) => ({ _id: oid(), ...v })),
       createdAt: daysAgo(20 + courseIds.length * 3),
@@ -415,6 +419,7 @@ async function seed() {
     studentName: students[i].name,
     studentEmail: students[i].email,
     studentWhatsapp: students[i].whatsapp,
+    studentImagePath: students[i].avatar,
     title: s.title,
     content: s.content,
     images: [],
