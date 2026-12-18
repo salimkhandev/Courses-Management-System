@@ -6,7 +6,7 @@ import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { SITE_NAME, SITE_TAGLINE } from '@/lib/site';
 
-const LINKS = [
+const LINKS: ({ sectionId: string; label: string } | { href: string; label: string })[] = [
   { sectionId: 'hero', label: 'Home' },
   { sectionId: 'courses', label: 'Courses' },
   { sectionId: 'features', label: 'Features' },
