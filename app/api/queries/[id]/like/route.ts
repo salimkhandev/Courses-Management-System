@@ -6,7 +6,7 @@ import { authOptions } from '@/lib/auth';
 
 export async function POST(
   req: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
     const session = await getServerSession(authOptions);
@@ -16,7 +16,8 @@ export async function POST(
 
     await connectDB();
     
-    const query = await Query.findById(params.id);
+    const { id } = await params;
+    const query = await Query.findById(id);
     if (!query) {
       return NextResponse.json({ error: 'Query not found' }, { status: 404 });
     }

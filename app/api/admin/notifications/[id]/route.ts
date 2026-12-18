@@ -60,7 +60,7 @@ export async function PUT(
 
 export async function DELETE(
   req: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
     const session = await getServerSession(authOptions);
@@ -69,8 +69,9 @@ export async function DELETE(
     }
 
     await connectDB();
-    
-    const post = await NotificationPost.findByIdAndDelete(params.id);
+    const { id } = await params;
+
+    const post = await NotificationPost.findByIdAndDelete(id);
     if (!post) {
       return NextResponse.json({ error: 'Post not found' }, { status: 404 });
     }
