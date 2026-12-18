@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { Clock, RefreshCw, CheckCircle, XCircle } from 'lucide-react';
+import { SUPPORT_EMAIL, WHATSAPP_NUMBER } from '@/lib/site';
 
 interface UserStatus {
   status: string;
@@ -264,20 +265,24 @@ export default function PendingPaymentClient() {
           Taking longer than expected? Contact us for support:
         </p>
         <div className="text-sm space-y-1">
-          <a 
-            href="https://wa.me/923425015034" 
-            target="_blank" 
-            rel="noopener noreferrer"
+          {WHATSAPP_NUMBER && (
+            <>
+              <a
+                href={`https://wa.me/${WHATSAPP_NUMBER}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-amber-600 transition-colors"
+              >
+                WhatsApp
+              </a>
+              <br />
+            </>
+          )}
+          <a
+            href={`mailto:${SUPPORT_EMAIL}`}
             className="hover:text-amber-600 transition-colors"
           >
-            WhatsApp: 0342-5015034
-          </a>
-          <br />
-          <a 
-            href="mailto:engluqmanhafeez@gmail.com"
-            className="hover:text-amber-600 transition-colors"
-          >
-            engluqmanhafeez@gmail.com
+            {SUPPORT_EMAIL}
           </a>
         </div>
       </div>

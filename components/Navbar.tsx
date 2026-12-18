@@ -7,10 +7,10 @@ import { useSession, signOut } from 'next-auth/react';
 import { usePathname } from 'next/navigation';
 import { useNetwork } from '@/hooks/useNetwork';
 import { Info, Menu, X, Bell } from 'lucide-react';
+import { SITE_NAME } from '@/lib/site';
 
 const NAV_LINKS = [
   { sectionId: 'hero', label: 'Home' },
-  { sectionId: 'instructor', label: 'Instructor' },
   { sectionId: 'courses', label: 'Courses' },
   { sectionId: 'features', label: 'Features' },
   { sectionId: 'contact', label: 'Contact' },
@@ -120,8 +120,8 @@ export default function Navbar() {
             href="/"
             className="flex-shrink-0 font-bold text-xl text-amber-500 no-underline tracking-tight flex items-center gap-2"
           >
-            <Image src="/eng-pic.jpg" alt="Eng Luqman Hafeez" width={32} height={32} className="rounded-md" />
-            Eng Luqman Hafeez
+            <Image src="/logo.png" alt={SITE_NAME} width={32} height={32} className="rounded-md" />
+            {SITE_NAME}
           </Link>
 
           {/* Desktop nav */}

@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { signIn } from 'next-auth/react';
 import Link from 'next/link';
+import { SITE_NAME } from '@/lib/site';
 
 export default function RegisterPage() {
   const router = useRouter();
@@ -68,7 +69,7 @@ export default function RegisterPage() {
         Create an account
       </h1>
       <p className="text-sm mb-6" style={{ color: 'var(--text-secondary)' }}>
-        Join Eng Luqman Hafeez Academy and start your learning journey
+        Join {SITE_NAME} and start your learning journey
       </p>
 
       {error && <div className="alert-error mb-4">{error}</div>}
@@ -112,7 +113,7 @@ export default function RegisterPage() {
             className="input"
             type="tel"
             autoComplete="tel"
-            placeholder="0342-5015034"
+            placeholder="Your WhatsApp number"
             value={form.whatsapp}
             onChange={(e) => update('whatsapp', e.target.value)}
           />

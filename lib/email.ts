@@ -5,6 +5,7 @@
  */
 
 import { Resend } from 'resend';
+import { SITE_NAME, SUPPORT_EMAIL } from '@/lib/site';
 
 let _resend: Resend | null = null;
 
@@ -16,7 +17,7 @@ function getResend(): Resend {
 async function send(to: string, subject: string, html: string) {
   try {
     await getResend().emails.send({
-      from: `IlmPath <${process.env.SUPPORT_EMAIL ?? 'noreply@ilmpath.com'}>`,
+      from: `${SITE_NAME} <${process.env.MAIL_FROM ?? SUPPORT_EMAIL}>`,
       to,
       subject,
       html,
@@ -30,7 +31,7 @@ async function send(to: string, subject: string, html: string) {
 export async function sendPasswordResetEmail(to: string, resetUrl: string) {
   await send(
     to,
-    'Reset your IlmPath password',
+    `Reset your ${SITE_NAME} password`,
     `<p>Click the link below to reset your password. It expires in 1 hour.</p>
      <p><a href="${resetUrl}">${resetUrl}</a></p>
      <p>If you did not request this, ignore this email.</p>`

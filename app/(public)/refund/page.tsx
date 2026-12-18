@@ -1,12 +1,11 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { SITE_NAME, SUPPORT_EMAIL } from '@/lib/site';
 
 export const metadata: Metadata = {
-  title: 'Refund Policy — Eng Luqman Hafeez',
-  description: 'Eng Luqman Hafeez refund policy — how to request a refund.',
+  title: `Refund Policy — ${SITE_NAME}`,
+  description: `${SITE_NAME} refund policy — how to request a refund.`,
 };
-
-const SUPPORT = process.env.SUPPORT_EMAIL ?? 'engluqmanhafeez@gmail.com';
 
 export default function RefundPage() {
   return (
@@ -41,7 +40,7 @@ export default function RefundPage() {
             How to Request a Refund
           </h2>
           <p>Email us at{' '}
-            <a href={`mailto:${SUPPORT}`} style={{ color: 'var(--brand-400)' }}>{SUPPORT}</a>{' '}
+            <a href={`mailto:${SUPPORT_EMAIL}`} style={{ color: 'var(--brand-400)' }}>{SUPPORT_EMAIL}</a>{' '}
             with the subject line <em>&ldquo;Refund Request&rdquo;</em> and include:
           </p>
           <ul style={{ paddingLeft: '1.25rem', marginTop: '0.5rem' }}>
@@ -76,7 +75,7 @@ export default function RefundPage() {
 
         <div className="alert-info">
           Questions about a refund? Contact{' '}
-          <a href={`mailto:${SUPPORT}`} style={{ color: 'var(--brand-400)' }}>{SUPPORT}</a>.
+          <a href={`mailto:${SUPPORT_EMAIL}`} style={{ color: 'var(--brand-400)' }}>{SUPPORT_EMAIL}</a>.
           We aim to respond within 24 hours.
         </div>
       </div>

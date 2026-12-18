@@ -437,7 +437,7 @@ export default function SuccessStoriesPage() {
                       type="text"
                       value={formData.platform}
                       onChange={(e) => setFormData({ ...formData, platform: e.target.value })}
-                      placeholder="e.g., Amazon, eBay"
+                      placeholder="e.g., Your online store, freelance work"
                       className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500"
                     />
                   </div>

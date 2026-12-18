@@ -4,10 +4,10 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
+import { SITE_NAME, SITE_TAGLINE } from '@/lib/site';
 
 const LINKS = [
   { sectionId: 'hero', label: 'Home' },
-  { sectionId: 'instructor', label: 'Instructor' },
   { sectionId: 'courses', label: 'Courses' },
   { sectionId: 'features', label: 'Features' },
   { sectionId: 'contact', label: 'Contact' },
@@ -44,10 +44,10 @@ export default function Footer() {
     <footer className="mt-auto border-t border-slate-200 px-6 py-10 sm:px-8 lg:px-12">
       <div className="mx-auto max-w-7xl flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-3">
-          <Image src="/eng-pic.jpg" alt="Eng Luqman Hafeez" width={40} height={40} className="rounded-md" />
+          <Image src="/logo.png" alt={SITE_NAME} width={40} height={40} className="rounded-md" />
           <div>
-            <p className="font-bold text-lg text-amber-500">Eng Luqman Hafeez Amazon</p>
-            <p className="text-xs text-slate-600 mt-1">Sell Without Limits</p>
+            <p className="font-bold text-lg text-amber-500">{SITE_NAME}</p>
+            <p className="text-xs text-slate-600 mt-1">{SITE_TAGLINE}</p>
           </div>
         </div>
 
@@ -74,7 +74,7 @@ export default function Footer() {
         </nav>
 
         <p className="text-xs text-slate-600">
-          &copy; {currentYear} Eng Luqman Hafeez. All rights reserved.
+          &copy; {currentYear} {SITE_NAME}. All rights reserved.
         </p>
       </div>
     </footer>

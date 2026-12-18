@@ -1,4 +1,4 @@
-// IlmPath Service Worker
+// Course Platform Service Worker
 const CACHE_VERSION = 'V13';
 const CACHE_NAME = `app-cache-${CACHE_VERSION}`;
 
@@ -166,9 +166,9 @@ self.addEventListener('push', (event) => {
   const data = event.data ? event.data.json() : {};
   
   const options = {
-    body: data.body || 'New notification from Eng Luqman Hafeez Academy',
-    icon: '/eng-pic.jpg',
-    badge: '/eng-pic.jpg',
+    body: data.body || 'New notification',
+    icon: '/icon-192x192.png',
+    badge: '/icon-192x192.png',
     vibrate: [200, 100, 200],
     data: {
       url: data.url || '/',
@@ -178,12 +178,12 @@ self.addEventListener('push', (event) => {
       {
         action: 'view',
         title: 'View',
-        icon: '/eng-pic.jpg',
+        icon: '/icon-192x192.png',
       },
       {
         action: 'close',
         title: 'Close',
-        icon: '/eng-pic.jpg',
+        icon: '/icon-192x192.png',
       },
     ],
   };

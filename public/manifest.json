@@ -1,7 +1,7 @@
 {
-  "name": "Eng Luqman Hafeez Amazon Academy",
-  "short_name": "Amazon Academy",
-  "description": "Learn Amazon selling and e-commerce skills with Eng Luqman Hafeez",
+  "name": "Course Platform",
+  "short_name": "Courses",
+  "description": "Learn skills online — stream or download video courses and learn offline.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#ffffff",
@@ -9,33 +9,33 @@
   "orientation": "portrait-primary",
   "icons": [
     {
-      "src": "/eng-pic.jpg",
+      "src": "/icon-192x192.png",
       "sizes": "192x192",
-      "type": "image/jpeg",
+      "type": "image/png",
       "purpose": "any maskable"
     },
     {
-      "src": "/eng-pic.jpg",
+      "src": "/icon-512x512.png",
       "sizes": "512x512",
-      "type": "image/jpeg",
+      "type": "image/png",
       "purpose": "any maskable"
     }
   ],
-  "categories": ["education", "business"],
+  "categories": ["education"],
   "shortcuts": [
     {
       "name": "Courses",
       "short_name": "Courses",
       "description": "Browse available courses",
       "url": "/courses",
-      "icons": [{ "src": "/eng-pic.jpg", "sizes": "96x96" }]
+      "icons": [{ "src": "/icon-192x192.png", "sizes": "192x192" }]
     },
     {
       "name": "Dashboard",
       "short_name": "Dashboard",
       "description": "Go to student dashboard",
       "url": "/dashboard",
-      "icons": [{ "src": "/eng-pic.jpg", "sizes": "96x96" }]
+      "icons": [{ "src": "/icon-192x192.png", "sizes": "192x192" }]
     }
   ]
 }

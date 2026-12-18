@@ -7,6 +7,7 @@ import {
   Calendar, MapPin, Users, Clock, DollarSign, Plus, 
   CheckCircle, XCircle, AlertCircle, Eye, MessageCircle, Mail, Send
 } from 'lucide-react';
+import { SITE_NAME } from '@/lib/site';
 
 interface PhysicalClass {
   _id: string;
@@ -175,7 +176,7 @@ export default function AdminPhysicalClassesPage() {
     if (!selectedRegistration) return;
 
     const { user, class: classData, remainingAmount, paidAmount, totalFee } = selectedRegistration;
-    const message = `Dear ${user.name},\n\nThis is a friendly reminder about your registration for ${classData.title}.\n\nPayment Status:\n- Total Fee: PKR ${totalFee.toLocaleString()}\n- Paid: PKR ${paidAmount.toLocaleString()}\n- Remaining: PKR ${remainingAmount.toLocaleString()}\n\nPlease complete your payment to secure your seat.\n\nClass Details:\n- Location: ${classData.location}\n- Schedule: ${classData.schedule}\n- Start Date: ${new Date(classData.startDate).toLocaleDateString()}\n\nThank you!\nEng Luqman Hafeez Academy`;
+    const message = `Dear ${user.name},\n\nThis is a friendly reminder about your registration for ${classData.title}.\n\nPayment Status:\n- Total Fee: PKR ${totalFee.toLocaleString()}\n- Paid: PKR ${paidAmount.toLocaleString()}\n- Remaining: PKR ${remainingAmount.toLocaleString()}\n\nPlease complete your payment to secure your seat.\n\nClass Details:\n- Location: ${classData.location}\n- Schedule: ${classData.schedule}\n- Start Date: ${new Date(classData.startDate).toLocaleDateString()}\n\nThank you!\n${SITE_NAME}`;
 
     const whatsappNumber = user.whatsapp || user.email;
     const whatsappUrl = `https://wa.me/${whatsappNumber.replace(/[^0-9]/g, '')}?text=${encodeURIComponent(message)}`;
@@ -188,7 +189,7 @@ export default function AdminPhysicalClassesPage() {
 
     const { user, class: classData, remainingAmount, paidAmount, totalFee } = selectedRegistration;
     const subject = `Payment Reminder - ${classData.title}`;
-    const body = `Dear ${user.name},\n\nThis is a friendly reminder about your registration for ${classData.title}.\n\nPayment Status:\n- Total Fee: PKR ${totalFee.toLocaleString()}\n- Paid: PKR ${paidAmount.toLocaleString()}\n- Remaining: PKR ${remainingAmount.toLocaleString()}\n\nPlease complete your payment to secure your seat.\n\nClass Details:\n- Location: ${classData.location}\n- Schedule: ${classData.schedule}\n- Start Date: ${new Date(classData.startDate).toLocaleDateString()}\n\nThank you!\nEng Luqman Hafeez Academy`;
+    const body = `Dear ${user.name},\n\nThis is a friendly reminder about your registration for ${classData.title}.\n\nPayment Status:\n- Total Fee: PKR ${totalFee.toLocaleString()}\n- Paid: PKR ${paidAmount.toLocaleString()}\n- Remaining: PKR ${remainingAmount.toLocaleString()}\n\nPlease complete your payment to secure your seat.\n\nClass Details:\n- Location: ${classData.location}\n- Schedule: ${classData.schedule}\n- Start Date: ${new Date(classData.startDate).toLocaleDateString()}\n\nThank you!\n${SITE_NAME}`;
 
     const mailtoUrl = `mailto:${user.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     window.location.href = mailtoUrl;

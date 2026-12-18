@@ -91,7 +91,7 @@ export async function POST(req: NextRequest) {
       }
 
       courseName = course.title;
-      instructorName = 'Eng Luqman Hafeez';
+      instructorName = process.env.NEXT_PUBLIC_INSTRUCTOR_NAME ?? process.env.NEXT_PUBLIC_SITE_NAME ?? 'Course Platform';
       completionDate = new Date();
     }
 

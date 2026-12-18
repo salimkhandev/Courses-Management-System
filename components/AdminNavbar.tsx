@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation';
 import { signOut } from 'next-auth/react';
 import { useState } from 'react';
 import { X, Menu } from 'lucide-react';
+import { SITE_NAME } from '@/lib/site';
 
 export default function AdminNavbar() {
   const pathname = usePathname();
@@ -28,7 +29,7 @@ export default function AdminNavbar() {
       {/* Top row: brand + hamburger */}
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
         <Link href="/admin" style={{ color: 'var(--brand-500)', fontWeight: 700, fontSize: '1.1rem', textDecoration: 'none' }}>
-          Eng Luqman Hafeez{' '}
+          {SITE_NAME}{' '}
           <span style={{ color: 'var(--text-secondary)', fontSize: '0.8em', fontWeight: 500 }}>Admin</span>
         </Link>
 

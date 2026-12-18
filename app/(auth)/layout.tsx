@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { SITE_NAME, SITE_TAGLINE } from '@/lib/site';
 
 export default function AuthLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -9,17 +10,17 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
           className="text-3xl font-bold tracking-tight"
           style={{ color: 'var(--brand-500)' }}
         >
-          Eng Luqman Hafeez
+          {SITE_NAME}
         </span>
         <span className="text-xs" style={{ color: 'var(--text-muted)' }}>
-          Learn Without Limits
+          {SITE_TAGLINE}
         </span>
       </Link>
 
       <div className="w-full max-w-md">{children}</div>
 
       <p className="mt-8 text-xs text-center" style={{ color: 'var(--text-muted)' }}>
-        &copy; {new Date().getFullYear()} Eng Luqman Hafeez &mdash;{' '}
+        &copy; {new Date().getFullYear()} {SITE_NAME} &mdash;{' '}
         <Link href="/terms" className="hover:underline">Terms</Link>
         {' · '}
         <Link href="/privacy" className="hover:underline">Privacy</Link>

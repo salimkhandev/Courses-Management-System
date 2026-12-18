@@ -5,6 +5,7 @@ import { connectDB } from '@/lib/db';
 import Course from '@/lib/models/Course';
 import Progress from '@/lib/models/Progress';
 import { GraduationCap } from 'lucide-react';
+import { INSTRUCTOR_NAME } from '@/lib/site';
 
 type Props = { params: Promise<{ courseId: string }> };
 
@@ -137,7 +138,7 @@ export default async function CertificatePage({ params }: Props) {
           
           <div style={{ textAlign: 'right' }}>
             <span style={{ display: 'block', fontSize: '0.8rem', color: '#64748b' }}>Authorized by</span>
-            <span style={{ fontSize: '1.1rem', fontFamily: 'serif', fontWeight: 600, color: 'var(--brand-500)' }}>Eng Luqman Hafeez</span>
+            <span style={{ fontSize: '1.1rem', fontFamily: 'serif', fontWeight: 600, color: 'var(--brand-500)' }}>{INSTRUCTOR_NAME}</span>
           </div>
         </div>
       </div>

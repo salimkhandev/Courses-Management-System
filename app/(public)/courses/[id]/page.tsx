@@ -6,6 +6,7 @@ import Course from '@/lib/models/Course';
 import { getLocalFileUrl } from '@/lib/localStorage';
 import { Video, Clock, Lock as LockIcon } from 'lucide-react';
 import type { Metadata } from 'next';
+import { SITE_NAME } from '@/lib/site';
 
 export const dynamic = 'force-dynamic';
 
@@ -23,7 +24,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   await connectDB();
   const course = await Course.findById(id, { title: 1, description: 1 }).lean();
   if (!course) return { title: 'Course Not Found' };
-  return { title: `${course.title} — Eng Luqman Hafeez`, description: course.description };
+  return { title: `${course.title} — ${SITE_NAME}`, description: course.description };
 }
 
 export default async function CourseDetailPage({ params }: Props) {

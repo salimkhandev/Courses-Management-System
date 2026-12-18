@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { compressImage } from '@/lib/image';
 import { safeJson } from '@/lib/safeJson';
+import { PAYMENT_METHODS, SUPPORT_EMAIL } from '@/lib/site';
 
 interface CourseOption {
   id: string;
@@ -20,7 +21,7 @@ export default function PaymentClient() {
   const [selectedCourseId, setSelectedCourseId] = useState('');
   const [coursesLoading, setCoursesLoading] = useState(true);
 
-  const [method, setMethod] = useState('easypaisa');
+  const [method, setMethod] = useState(PAYMENT_METHODS[0]?.key ?? '');
   const [file, setFile] = useState<File | null>(null);
   const [agreed, setAgreed] = useState(false);
   
@@ -157,33 +158,39 @@ export default function PaymentClient() {
       {/* Payment Instructions */}
       <div className="mb-6 p-4 rounded-lg" style={{ background: 'var(--surface-1)', border: '1px solid var(--surface-2)' }}>
         <h3 className="font-medium mb-3">Our Account Details:</h3>
-        
-        <div className="flex gap-4 mb-4">
-          <label className="flex items-center gap-2 text-sm cursor-pointer">
-            <input type="radio" name="method" checked={method === 'easypaisa'} onChange={() => setMethod('easypaisa')} />
-            EasyPaisa
-          </label>
-          <label className="flex items-center gap-2 text-sm cursor-pointer">
-            <input type="radio" name="method" checked={method === 'jazzcash'} onChange={() => setMethod('jazzcash')} />
-            JazzCash
-          </label>
-          <label className="flex items-center gap-2 text-sm cursor-pointer">
-            <input type="radio" name="method" checked={method === 'bank'} onChange={() => setMethod('bank')} />
-            Bank Transfer
-          </label>
-        </div>
 
-        <div className="text-sm text-secondary p-3 rounded bg-surface-2">
-          {method === 'easypaisa' && (
-            <><strong>EasyPaisa:</strong> 0342-5015034<br/>Title: Eng Luqman Hafeez</>
-          )}
-          {method === 'jazzcash' && (
-            <><strong>JazzCash:</strong> 0318-5263800<br/>Title: Eng Luqman Hafeez</>
-          )}
-          {method === 'bank' && (
-            <><strong>Meezan Bank</strong><br/>Acc: 03425015034<br/>Title: Eng Luqman Hafeez</>
-          )}
-        </div>
+        {PAYMENT_METHODS.length === 0 ? (
+          <p className="text-sm text-secondary">
+            Payment instructions are not configured yet. Please contact us at{' '}
+            <a href={`mailto:${SUPPORT_EMAIL}`} className="text-brand-400">{SUPPORT_EMAIL}</a>{' '}
+            for payment details before submitting.
+          </p>
+        ) : (
+          <>
+            <div className="flex gap-4 mb-4 flex-wrap">
+              {PAYMENT_METHODS.map((m) => (
+                <label key={m.key} className="flex items-center gap-2 text-sm cursor-pointer">
+                  <input
+                    type="radio"
+                    name="method"
+                    checked={method === m.key}
+                    onChange={() => setMethod(m.key)}
+                  />
+                  {m.label}
+                </label>
+              ))}
+            </div>
+
+            <div className="text-sm text-secondary p-3 rounded bg-surface-2">
+              {PAYMENT_METHODS.find((m) => m.key === method)?.lines.map((line, i, arr) => (
+                <div key={i}>
+                  {line}
+                  {i < arr.length - 1 && <br />}
+                </div>
+              ))}
+            </div>
+          </>
+        )}
       </div>
 
       {error && <div className="alert-error mb-4">{error}</div>}

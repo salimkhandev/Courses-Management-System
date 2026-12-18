@@ -12,7 +12,7 @@ interface OfflineVideo {
   downloadedAt: Date;
 }
 
-const META_KEY = 'ilmpath_offline_metadata';
+const META_KEY = 'courses_offline_metadata';
 
 function getMetadataList(): OfflineVideo[] {
   if (typeof window === 'undefined') return [];

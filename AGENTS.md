@@ -59,6 +59,18 @@ RESEND_API_KEY=your_resend_api_key
 ```bash
 # Backup Directory (Default: ./backups)
 BACKUP_DIR=/path/to/backups
+
+# Branding & contact (see lib/site.ts and env.example)
+NEXT_PUBLIC_SITE_NAME=Course Platform
+NEXT_PUBLIC_SITE_SHORT_NAME=Courses
+NEXT_PUBLIC_SITE_TAGLINE=Learn skills online
+SUPPORT_EMAIL=support@example.com
+NEXT_PUBLIC_SUPPORT_EMAIL=support@example.com
+# NEXT_PUBLIC_WHATSAPP_NUMBER / NEXT_PUBLIC_LOCATION_LABEL / NEXT_PUBLIC_LOCATION_URL
+# NEXT_PUBLIC_INSTRUCTOR_NAME (certificate issuer name)
+# Payment instructions: NEXT_PUBLIC_PAYMENT_TITLE, NEXT_PUBLIC_EASYPAISA_NUMBER,
+# NEXT_PUBLIC_JAZZCASH_NUMBER, NEXT_PUBLIC_BANK_NAME, NEXT_PUBLIC_BANK_ACCOUNT
+# MAIL_FROM (sender address for outgoing email)
 ```
 
 ### Build Commands

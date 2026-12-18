@@ -12,7 +12,7 @@ export interface ISuccessStory extends Document {
   content: string;
   images: string[]; // local paths to images
   salesAmount?: number;
-  platform?: string; // e.g., Amazon, eBay, etc.
+  platform?: string; // e.g., the platform where the student earned results
   timeframe?: string; // e.g., "3 months", "6 months"
   status: StoryStatus;
   likes: number;

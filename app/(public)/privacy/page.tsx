@@ -1,12 +1,11 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { SITE_NAME, SUPPORT_EMAIL } from '@/lib/site';
 
 export const metadata: Metadata = {
-  title: 'Privacy Policy — Eng Luqman Hafeez',
-  description: 'How Eng Luqman Hafeez collects, uses, and protects your data.',
+  title: `Privacy Policy — ${SITE_NAME}`,
+  description: `How ${SITE_NAME} collects, uses, and protects your data.`,
 };
-
-const SUPPORT = process.env.SUPPORT_EMAIL ?? 'engluqmanhafeez@gmail.com';
 
 export default function PrivacyPage() {
   return (
@@ -57,7 +56,7 @@ export default function PrivacyPage() {
             3. Who Can See Your Data
           </h2>
           <p>
-            Only Eng Luqman Hafeez administrators can view your name, email, phone, and payment screenshots
+            Only {SITE_NAME} administrators can view your name, email, phone, and payment screenshots
             for the purpose of verifying your payment. We do not sell or share your data with
             any third party.
           </p>
@@ -69,7 +68,7 @@ export default function PrivacyPage() {
           </h2>
           <p>
             To request deletion of your account and associated data, email us at{' '}
-            <a href={`mailto:${SUPPORT}`} style={{ color: 'var(--brand-400)' }}>{SUPPORT}</a>.
+            <a href={`mailto:${SUPPORT_EMAIL}`} style={{ color: 'var(--brand-400)' }}>{SUPPORT_EMAIL}</a>.
             We will process your request within 7 business days. Note that payment audit records
             may be retained for a reasonable period as required by our internal financial controls.
           </p>
@@ -91,7 +90,7 @@ export default function PrivacyPage() {
           </h2>
           <p>
             Privacy questions:{' '}
-            <a href={`mailto:${SUPPORT}`} style={{ color: 'var(--brand-400)' }}>{SUPPORT}</a>
+            <a href={`mailto:${SUPPORT_EMAIL}`} style={{ color: 'var(--brand-400)' }}>{SUPPORT_EMAIL}</a>
           </p>
         </section>
       </div>

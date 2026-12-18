@@ -1,8 +1,10 @@
+import { SITE_NAME, SITE_SHORT_NAME, SITE_TAGLINE } from '@/lib/site';
+
 export async function GET() {
   const manifest = {
-    name: "Eng Luqman Hafeez English Language Academy",
-    short_name: "Eng Luqman Hafeez",
-    description: "Learn English language and communication skills with Eng Luqman Hafeez",
+    name: SITE_NAME,
+    short_name: SITE_SHORT_NAME,
+    description: SITE_TAGLINE,
     start_url: "/",
     display: "standalone",
     background_color: "#0a0a0a",

@@ -5,13 +5,13 @@ import AuthSessionProvider from '@/components/SessionProvider';
 import ServiceWorker from '@/components/ServiceWorker';
 import PWAInstallButton from '@/components/PWAInstallButton';
 import PushNotificationManager from '@/components/PushNotificationManager';
+import { SITE_NAME, SITE_SHORT_NAME, SITE_TAGLINE } from '@/lib/site';
 
 const geist = Geist({ subsets: ['latin'], variable: '--font-geist' });
 
 export const metadata: Metadata = {
-  title: 'Eng Luqman Hafeez - English Language Academy',
-  description:
-    'Learn English language and communication skills with Eng Luqman Hafeez.',
+  title: SITE_NAME,
+  description: SITE_TAGLINE,
   manifest: '/manifest',
 };
 
@@ -28,7 +28,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         <meta name="mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-        <meta name="apple-mobile-web-app-title" content="Eng Luqman Hafeez" />
+        <meta name="apple-mobile-web-app-title" content={SITE_SHORT_NAME} />
       </head>
       <body className="min-h-full flex flex-col bg-white text-slate-900 antialiased">
         <AuthSessionProvider>
